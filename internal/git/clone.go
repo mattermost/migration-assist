@@ -32,10 +32,10 @@ type CloneOptions struct {
 }
 
 func CloneMigrations(opts CloneOptions, baseLogger logger.LogInterface) error {
-	// 1. first check if the git installedd
+	// 1. first check if git is installed
 	_, err := exec.LookPath(gitBinary)
 	if err != nil {
-		return fmt.Errorf("git binary is not installed :%w", err)
+		return fmt.Errorf("git binary is not installed: %w", err)
 	}
 
 	out, err := exec.Command(gitBinary, "version").Output()

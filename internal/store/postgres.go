@@ -74,7 +74,7 @@ func (db *DB) CheckPostgresDefaultSchema(ctx context.Context, schema string, log
 		if err != nil {
 			return fmt.Errorf("could not set search_path for the session: %w", err)
 		}
-		logger.Printf("search_path is set to %q for the currrent session\n", schema)
+		logger.Printf("search_path is set to %q for the current session\n", schema)
 	}
 
 	return nil

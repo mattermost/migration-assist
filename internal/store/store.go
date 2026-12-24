@@ -87,7 +87,7 @@ func (db *DB) ExecQuery(ctx context.Context, query string) error {
 	return err
 }
 
-// RunMigrations will run all of the migrations within a directory,
+// RunEmbeddedMigrations will run all of the migrations within a directory.
 func (db *DB) RunEmbeddedMigrations(assets embed.FS, dir string, logger logger.LogInterface) error {
 	queries, err := assets.ReadDir(dir)
 	if err != nil {
@@ -110,7 +110,7 @@ func (db *DB) RunEmbeddedMigrations(assets embed.FS, dir string, logger logger.L
 	return nil
 }
 
-// RunMigrations will run the migrations form a given directory with morph
+// RunMigrations will run the migrations from a given directory with morph
 func (db *DB) RunMigrations(src sources.Source) error {
 	var driver drivers.Driver
 	var err error

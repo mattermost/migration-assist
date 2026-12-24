@@ -78,7 +78,7 @@ func CompareMySQL(a, b *DB, baseLogger, verboseLogger logger.LogInterface, saveD
 	tables := make([]string, 0)
 	rows, err := testConn.QueryContext(context.TODO(), "SHOW TABLES")
 	if err != nil {
-		return fmt.Errorf("could notget tables test db: %w", err)
+		return fmt.Errorf("could not get tables from test db: %w", err)
 	}
 
 	for rows.Next() {
@@ -132,12 +132,12 @@ func CompareMySQL(a, b *DB, baseLogger, verboseLogger logger.LogInterface, saveD
 
 			err := os.WriteFile(filepath.Join("diffs", table+".diff"), []byte(diff), 0644)
 			if err != nil && !os.IsExist(err) {
-				return fmt.Errorf("could not create diff directory: %w", err)
+				return fmt.Errorf("could not write diff file: %w", err)
 			}
 		}
 	}
 	if diffTables == 0 {
-		verboseLogger.Printf("MySQL tables are equal from what is expected.\n")
+		verboseLogger.Printf("MySQL tables are equal to what is expected.\n")
 	}
 
 	return nil

@@ -92,7 +92,7 @@ func GenerateConfigurationFile(output, product string, config PgLoaderConfig, ba
 	}
 	err = row.Scan(&params.SearchPath)
 	if err != nil {
-		return fmt.Errorf("could not query scan search path: %w", err)
+		return fmt.Errorf("could not scan search path: %w", err)
 	}
 
 	var writer io.Writer
